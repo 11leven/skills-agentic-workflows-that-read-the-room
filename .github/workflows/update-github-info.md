@@ -1,0 +1,27 @@
+---
+name: update-github-info
+on:
+  schedule: daily
+  workflow_dispatch:
+permissions:
+  contents: read
+safe-outputs:
+  create-pull-request:
+    reviewers:
+      - mona
+tools:
+  edit:
+  github:
+    toolsets:
+      - repos
+  web-fetch:
+network:
+  allowed:
+    - github.blog
+    - github.com
+engine:
+  id: copilot
+  copilot-sdk: true
+---
+
+Read `notes/mona-notes.md` and the current `site/content/github-info.md` using GitHub API tools, not terminal commands. Use web-fetch to read https://github.blog/latest/ and https://github.blog/changelog/. Update `site/content/github-info.md` using the edit tool, then propose the change through the configured create-pull-request safe output for Mona to review. Never write changes directly to `main`.
