@@ -7,6 +7,7 @@ permissions:
   contents: read
 safe-outputs:
   create-pull-request:
+    title-prefix: "[mona] "
     reviewers:
       - mona
 tools:
@@ -25,3 +26,5 @@ engine:
 ---
 
 Read `notes/mona-notes.md` and the current `site/content/github-info.md` using GitHub API tools, not terminal commands. Use web-fetch to read https://github.blog/latest/ and https://github.blog/changelog/. Update `site/content/github-info.md` using the edit tool, then propose the change through the configured create-pull-request safe output for Mona to review. Never write changes directly to `main`.
+
+Open a pull request for Mona to review. Use a pull request title that mentions Mona or GitHub Info.
